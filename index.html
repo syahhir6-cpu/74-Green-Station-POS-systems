@@ -160,16 +160,21 @@
                     </svg>
                 </div>
                 <div>
-                    <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-2 flex-wrap">
                         <h1 id="header-store-name" class="font-display font-extrabold text-xl md:text-2xl tracking-tight leading-none">74 GREEN STATION</h1>
-                        <span class="hidden sm:inline-block bg-brand-500/30 border border-brand-200/40 text-brand-100 text-xs font-semibold px-2 py-0.5 rounded-full">POS v2.0</span>
+                        <span class="hidden sm:inline-block bg-brand-500/30 border border-brand-200/40 text-brand-100 text-xs font-semibold px-2 py-0.5 rounded-full">POS v2.1</span>
+                        <!-- Penunjuk Status Auto-Sync Google Sheets -->
+                        <span id="gs-sync-badge" class="inline-flex items-center gap-1.5 bg-emerald-500/20 border border-emerald-300/40 text-emerald-100 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                            <i class="fa-solid fa-cloud-check text-emerald-300"></i>
+                            <span>Auto-Sync Aktif</span>
+                        </span>
                     </div>
                     <p id="header-store-tagline" class="text-brand-100 text-xs md:text-sm font-medium mt-0.5">Runcit • Segar • Mesra</p>
                 </div>
             </div>
 
-            <!-- Jam & Tarikh Langsung + Butang Fullscreen -->
-            <div class="flex items-center gap-3">
+            <!-- Jam & Tarikh Langsung + Butang Pantas & Fullscreen -->
+            <div class="flex items-center gap-2.5">
                 <div class="hidden md:flex flex-col items-end bg-brand-950/40 px-3.5 py-1.5 rounded-xl border border-brand-500/30">
                     <div id="live-date" class="text-xs text-brand-200 font-medium flex items-center gap-1.5">
                         <i class="fa-regular fa-calendar"></i> <span>Memuatkan tarikh...</span>
@@ -199,7 +204,7 @@
         <!-- 1. PAPARAN POS (JUALAN UTAMA) -->
         <section id="view-pos" class="view-section h-full flex flex-col md:flex-row overflow-hidden">
             
-            <!-- Bahagian Kiri: Kategori, Carian & Grid Produk (65% lebar pada Tablet Landscape) -->
+            <!-- Bahagian Kiri: Kategori, Carian & Grid Produk -->
             <div class="flex-1 flex flex-col h-full overflow-hidden bg-slate-100 p-3 md:p-4 gap-3">
                 
                 <!-- Bar Carian & Penapis -->
@@ -225,7 +230,7 @@
                 </div>
             </div>
 
-            <!-- Bahagian Kanan: Troli Belian Sentiasa Kelihatan (35% lebar pada Tablet Landscape) -->
+            <!-- Bahagian Kanan: Troli Belian Sentiasa Kelihatan -->
             <div class="w-full md:w-[370px] lg:w-[410px] bg-white border-t md:border-t-0 md:border-l border-slate-200 flex flex-col h-[48vh] md:h-full shadow-xl shrink-0 z-20">
                 
                 <!-- Header Troli -->
@@ -241,14 +246,7 @@
 
                 <!-- Senarai Item dalam Troli -->
                 <div id="cart-items-container" class="flex-1 overflow-y-auto p-3 space-y-2.5 bg-slate-50/70">
-                    <!-- Keadaan Kosong -->
-                    <div id="cart-empty-state" class="h-full flex flex-col items-center justify-center text-slate-400 text-center p-6">
-                        <div class="w-20 h-20 rounded-full bg-slate-100 flex items-center justify-center mb-3">
-                            <i class="fa-solid fa-basket-shopping text-4xl text-slate-300"></i>
-                        </div>
-                        <p class="font-bold text-slate-600 text-base">Tiada produk dalam troli</p>
-                        <p class="text-xs mt-1">Sentuh mana-mana kad produk di sebelah kiri untuk mula menjual.</p>
-                    </div>
+                    <!-- Dijana secara dinamik oleh updateCartUI() -->
                 </div>
 
                 <!-- Ringkasan Harga & Butang Tindakan -->
@@ -533,12 +531,12 @@
             </div>
         </section>
 
-        <!-- 6. PAPARAN TETAPAN & MAKLUMAT KEDAI + BACKUP -->
+        <!-- 6. PAPARAN TETAPAN & MAKLUMAT KEDAI + BACKUP + STATUS GOOGLE SHEETS -->
         <section id="view-settings" class="view-section hidden h-full overflow-y-auto p-4 md:p-6">
             <div class="max-w-4xl mx-auto space-y-6 pb-8">
                 <div>
                     <h2 class="text-2xl font-display font-extrabold text-slate-800">Tetapan Kedai & Sandaran Data</h2>
-                    <p class="text-sm text-slate-500">Kemaskini maklumat pada resit dan urus backup pangkalan data IndexedDB.</p>
+                    <p class="text-sm text-slate-500">Kemaskini maklumat pada resit, pantau auto-sync Google Sheets dan urus backup pangkalan data IndexedDB.</p>
                 </div>
 
                 <!-- Borang Maklumat Kedai -->
@@ -587,6 +585,29 @@
                         </button>
                     </div>
                 </form>
+
+                <!-- Status Auto-Sync Google Sheets (Berjalan Automatik Tanpa Tetapan Manual) -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b pb-2">
+                        <h3 class="font-bold text-lg text-brand-800 flex items-center gap-2">
+                            <i class="fa-solid fa-arrows-rotate"></i> Penyelarasan Automatik Google Sheets
+                        </h3>
+                        <span class="inline-flex items-center gap-1.5 bg-emerald-100 text-emerald-800 text-xs font-extrabold px-3 py-1 rounded-full self-start">
+                            <i class="fa-solid fa-circle-check"></i> Auto-Sync Dua Hala Aktif
+                        </span>
+                    </div>
+                    <p class="text-sm text-slate-600">
+                        Sistem telah diprapasang dengan pautan Google Sheets rasmi kedai. Setiap perubahan produk, kategori, pelarasan stok dan transaksi jualan akan dihantar secara automatik di latar belakang, serta data terkini akan ditarik setiap kali aplikasi dibuka atau selepas log masuk.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                        <button onclick="syncAllToGoogleSheet(false)" class="btn-touch bg-emerald-600 hover:bg-emerald-500 text-white py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow">
+                            <i class="fa-solid fa-cloud-arrow-up"></i> Hantar Semua Data Sekarang (Push)
+                        </button>
+                        <button onclick="pullFromGoogleSheet(false)" class="btn-touch bg-slate-800 hover:bg-slate-700 text-white py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow">
+                            <i class="fa-solid fa-cloud-arrow-down"></i> Tarik Data Terkini Sekarang (Pull)
+                        </button>
+                    </div>
+                </div>
 
                 <!-- Pengurusan Data: Backup, Restore & Reset -->
                 <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
@@ -905,7 +926,7 @@
 
                 <div>
                     <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Kuantiti</label>
-                    <input type="number" id="stock-adjust-qty" min="1" required value="1" class="w-full px-4 py-3 border border-slate-300 rounded-xl font-extrabold text-xl text-center">
+                    <input type="number" id="stock-adjust-qty" min="0" required value="1" class="w-full px-4 py-3 border border-slate-300 rounded-xl font-extrabold text-xl text-center">
                 </div>
 
                 <div class="flex justify-end gap-2 pt-2">
@@ -933,26 +954,32 @@
         </div>
     </div>
 
-    <!-- ================= SKRIP LOGIK APLIKASI (INDEXEDDB + POS ENGINE) ================= -->
+    <!-- ================= SKRIP LOGIK APLIKASI (INDEXEDDB + AUTO-SYNC GOOGLE SHEETS) ================= -->
     <script>
         /**
-         * ARKITEKTUR SISTEM:
-         * 1. StorageService: Menguruskan IndexedDB ('74GreenStationPOS_DB') untuk penyimpanan kekal produk (termasuk gambar),
-         *    transaksi jualan, kategori dan tetapan kedai. Struktur direka supaya mudah disambungkan ke Google Apps Script / Sheets kelak.
-         * 2. State Management: Menyimpan keadaan troli semasa, penapis kategori, dan data semasa di memori untuk tindak balas pantas.
-         * 3. UI Controllers: Mengawal paparan skrin sentuh tablet, papan kekunci nombor, carta laporan dan resit cetakan.
+         * ARKITEKTUR SISTEM 74 GREEN STATION POS:
+         * 1. IndexedDB ('74GreenStationPOS_DB'): Penyimpanan tempatan kekal untuk produk (termasuk gambar),
+         *    kategori, transaksi dan tetapan kedai (berfungsi pantas walaupun luar talian).
+         * 2. Auto-Sync Dua Hala Google Sheets (DEFAULT_GS_URL + gsAutoSync: true):
+         *    - Auto-Push: Menghantar perubahan produk, kategori, stok dan transaksi ke Google Sheets di latar belakang.
+         *    - Auto-Pull: Menarik data terkini dari Google Sheets semasa aplikasi dibuka & selepas log masuk
+         *      sambil mengekalkan gambar tempatan sedia ada pada peranti.
          */
 
         const DB_NAME = '74GreenStationPOS_DB';
         const DB_VERSION = 1;
         let db = null;
 
-        // Konfigurasi Kekunci Akses & Sambungan Google Sheet
+        // Konfigurasi Kekunci Akses & Pautan Lalai Google Apps Script Web App
         const LOCK_CREDENTIALS = {
             id: 'imran74',
             password: 'imranpulau74'
         };
-        const GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbysbj6sAfPrVh6TKmV-Fbqkb7j6IBCVTioG_1GA5qHF2-72BVoXri8e0_420_djdE9wlg/exec';
+        const DEFAULT_GS_URL = 'https://script.google.com/macros/s/AKfycbysbj6sAfPrVh6TKmV-Fbqkb7j6IBCVTioG_1GA5qHF2-72BVoXri8e0_420_djdE9wlg/exec';
+
+        // Kawalan Keadaan Sync Latar Belakang
+        let isPullingFromSheet = false;
+        let activeTab = 'pos';
 
         // Keadaan Aplikasi (Application State)
         const state = {
@@ -968,14 +995,14 @@
                 footer: 'Terima kasih kerana berbelanja di 74 Green Station!',
                 currency: 'RM',
                 logo: null,
-                gsUrl: GOOGLE_SHEET_WEBHOOK_URL,
+                gsUrl: DEFAULT_GS_URL,
                 gsAutoSync: true
             },
             cart: [],
             selectedCategory: 'ALL',
             inventoryFilter: 'ALL',
             paymentMethod: 'Tunai',
-            cashInputString: '', // Disimpan dalam sen atau string nombor
+            cashInputString: '',
             isProcessingPayment: false,
             tempProductImage: null,
             stockAction: 'IN'
@@ -993,18 +1020,19 @@
             { id: 'cat_8', name: 'Lain-lain', icon: 'fa-box' }
         ];
 
-        // Hasilkan Gambar SVG Berkualiti Tinggi untuk Produk Contoh (Supaya sedia digunakan tanpa internet)
+        // Hasilkan Gambar SVG Berkualiti Tinggi untuk Produk Tanpa Gambar
         function createProductPlaceholderSVG(title, bgColor, emoji) {
+            const safeTitle = String(title || 'Produk').replace(/[<>&'"]/g, '').substring(0, 24);
             const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="220" viewBox="0 0 300 220">
                 <rect width="300" height="220" fill="${bgColor}"/>
                 <circle cx="150" cy="95" r="55" fill="rgba(255,255,255,0.25)"/>
                 <text x="150" y="112" font-size="54" text-anchor="middle">${emoji}</text>
-                <text x="150" y="185" font-family="sans-serif" font-weight="bold" font-size="16" fill="#ffffff" text-anchor="middle">${title.substring(0, 24)}</text>
+                <text x="150" y="185" font-family="sans-serif" font-weight="bold" font-size="16" fill="#ffffff" text-anchor="middle">${safeTitle}</text>
             </svg>`;
             return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
         }
 
-        // Data Produk Contoh Awal (Boleh dipadam/diedit oleh pengguna)
+        // Data Produk Contoh Awal
         const SAMPLE_PRODUCTS = [
             { id: 'prod_1', name: 'Maggi Kari 2 Minit (Pek)', category: 'Mee Segera', sku: 'MEE-001', price: 1.50, cost: 1.10, stock: 45, unit: 'pek', image: createProductPlaceholderSVG('Maggi Kari', '#d97706', '🍜') },
             { id: 'prod_2', name: 'Mamee Monster Snek', category: 'Snek dan Kudapan', sku: 'SNK-001', price: 1.20, cost: 0.85, stock: 30, unit: 'pek', image: createProductPlaceholderSVG('Mamee Monster', '#2563eb', '👾') },
@@ -1017,7 +1045,7 @@
             { id: 'prod_9', name: 'Biskut Oreo Original', category: 'Biskut', sku: 'BIS-001', price: 3.50, cost: 2.60, stock: 20, unit: 'pek', image: createProductPlaceholderSVG('Biskut Oreo', '#1d4ed8', '🍪') },
             { id: 'prod_10', name: 'Sabun Mandi Lifebuoy', category: 'Keperluan Harian', sku: 'KEP-001', price: 3.20, cost: 2.40, stock: 15, unit: 'pcs', image: createProductPlaceholderSVG('Sabun Lifebuoy', '#e11d48', '🧼') },
             { id: 'prod_11', name: 'Tisu Muka Kleenex (Kotak)', category: 'Keperluan Harian', sku: 'KEP-002', price: 4.80, cost: 3.50, stock: 3, unit: 'kotak', image: createProductPlaceholderSVG('Tisu Kleenex', '#0d9488', '🧻') },
-            { id: 'prod_12', name: 'Kerepek Kentang Lay\'s', category: 'Snek dan Kudapan', sku: 'SNK-002', price: 3.80, cost: 2.90, stock: 14, unit: 'pek', image: createProductPlaceholderSVG('Lay\'s Classic', '#eab308', '🥔') }
+            { id: 'prod_12', name: 'Kerepek Kentang Lay\'s', category: 'Snek dan Kudapan', sku: 'SNK-002', price: 3.80, cost: 2.90, stock: 14, unit: 'pek', image: createProductPlaceholderSVG('Lays Classic', '#eab308', '🥔') }
         ];
 
         // ==================== LAPISAN PANGKALAN DATA (INDEXEDDB) ====================
@@ -1093,7 +1121,7 @@
             });
         }
 
-        // ==================== PERMULAAN APLIKASI ====================
+        // ==================== PERMULAAN APLIKASI & LOG MASUK ====================
         function handleLockScreenLogin(event) {
             event.preventDefault();
             const enteredId = document.getElementById('lock-user-id').value.trim();
@@ -1105,6 +1133,11 @@
                 errorEl.classList.add('hidden');
                 document.getElementById('login-lock-screen').classList.add('hidden');
                 showToast('Akses berjaya. Selamat datang ke 74 Green Station!', 'success');
+
+                // Auto-Pull: Tarik data terkini dari Google Sheets selepas pengguna berjaya log masuk
+                if (db && state.settings.gsAutoSync) {
+                    pullFromGoogleSheet(true);
+                }
             } else {
                 errorEl.classList.remove('hidden');
             }
@@ -1129,7 +1162,13 @@
                 renderCategoryBar();
                 renderPosProducts();
                 updateCartUI();
+
+                // Auto-Pull: Tarik data produk, stok dan kategori terkini dari Google Sheets semasa aplikasi dibuka
+                if (state.settings.gsAutoSync) {
+                    pullFromGoogleSheet(true);
+                }
             } catch (err) {
+                console.error(err);
                 showToast('Gagal memuatkan pangkalan data tempatan.', 'error');
             }
         };
@@ -1160,12 +1199,48 @@
             const txs = await dbGetAll('transactions');
             state.transactions = txs.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
 
-            // Muatkan Tetapan
+            // Muatkan Tetapan & pastikan DEFAULT_GS_URL serta gsAutoSync: true sentiasa aktif
             const sets = await dbGetAll('settings');
             if (sets.length > 0) {
-                state.settings = { ...state.settings, ...sets[0], gsUrl: GOOGLE_SHEET_WEBHOOK_URL, gsAutoSync: true };
+                state.settings = {
+                    ...state.settings,
+                    ...sets[0],
+                    gsUrl: sets[0].gsUrl || DEFAULT_GS_URL,
+                    gsAutoSync: true
+                };
             } else {
-                await dbPut('settings', state.settings);
+                state.settings.gsUrl = DEFAULT_GS_URL;
+                state.settings.gsAutoSync = true;
+            }
+            await dbPut('settings', state.settings);
+        }
+
+        // Segarkan semua paparan aktif selepas data dikemas kini (cth: selepas auto-pull)
+        function refreshActiveViews() {
+            renderCategoryBar();
+            renderPosProducts();
+            populateCategorySelects();
+
+            if (activeTab === 'dashboard') renderDashboard();
+            else if (activeTab === 'products') renderProductManagementTable();
+            else if (activeTab === 'inventory') renderInventoryTable();
+            else if (activeTab === 'reports') renderReportsPage();
+        }
+
+        // ==================== PENUNJUK STATUS AUTO-SYNC ====================
+        function setSyncBadgeState(status, label) {
+            const badge = document.getElementById('gs-sync-badge');
+            if (!badge) return;
+
+            if (status === 'syncing') {
+                badge.className = 'inline-flex items-center gap-1.5 bg-amber-400/20 border border-amber-300/50 text-amber-100 text-[11px] font-bold px-2.5 py-0.5 rounded-full';
+                badge.innerHTML = `<i class="fa-solid fa-rotate fa-spin text-amber-300"></i><span>${escapeHtml(label || 'Menyelaras...')}</span>`;
+            } else if (status === 'offline') {
+                badge.className = 'inline-flex items-center gap-1.5 bg-rose-500/25 border border-rose-300/40 text-rose-100 text-[11px] font-bold px-2.5 py-0.5 rounded-full';
+                badge.innerHTML = `<i class="fa-solid fa-cloud-slash text-rose-300"></i><span>${escapeHtml(label || 'Luar Talian')}</span>`;
+            } else {
+                badge.className = 'inline-flex items-center gap-1.5 bg-emerald-500/20 border border-emerald-300/40 text-emerald-100 text-[11px] font-bold px-2.5 py-0.5 rounded-full';
+                badge.innerHTML = `<i class="fa-solid fa-cloud-check text-emerald-300"></i><span>${escapeHtml(label || 'Auto-Sync Aktif')}</span>`;
             }
         }
 
@@ -1193,11 +1268,10 @@
 
         // ==================== NAVIGASI ANTARA HALAMAN ====================
         function switchTab(tabName) {
-            // Sembunyikan semua paparan
+            activeTab = tabName;
             document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
             document.getElementById(`view-${tabName}`).classList.remove('hidden');
 
-            // Kemaskini gaya butang navigasi bawah
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 btn.classList.remove('bg-brand-700', 'text-white', 'shadow-sm');
                 btn.classList.add('text-slate-600', 'hover:bg-slate-100');
@@ -1206,7 +1280,6 @@
             activeBtn.classList.remove('text-slate-600', 'hover:bg-slate-100');
             activeBtn.classList.add('bg-brand-700', 'text-white', 'shadow-sm');
 
-            // Segarkan data mengikut halaman
             if (tabName === 'pos') {
                 renderCategoryBar();
                 renderPosProducts();
@@ -1239,10 +1312,10 @@
             state.categories.forEach(cat => {
                 const isSelected = state.selectedCategory === cat.name;
                 html += `
-                    <button onclick="selectPosCategory('${escapeHtml(cat.name)}')" 
+                    <button onclick="selectPosCategory(${escapeJsAttr(cat.name)})" 
                         class="btn-touch shrink-0 px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 transition-all shadow-sm
                         ${isSelected ? 'bg-brand-700 text-white ring-2 ring-brand-700/30' : 'bg-white text-slate-700 border border-slate-200 hover:bg-brand-50'}">
-                        <i class="fa-solid ${cat.icon || 'fa-tag'}"></i>
+                        <i class="fa-solid ${escapeHtml(cat.icon || 'fa-tag')}"></i>
                         <span>${escapeHtml(cat.name)}</span>
                     </button>
                 `;
@@ -1295,7 +1368,7 @@
                 const imgSrc = prod.image || createProductPlaceholderSVG(prod.name, '#059669', '🛒');
 
                 return `
-                    <div onclick="${outOfStock ? '' : `addToCart('${prod.id}')`}" 
+                    <div onclick="${outOfStock ? '' : `addToCart(${escapeJsAttr(prod.id)})`}" 
                         class="btn-touch bg-white rounded-2xl border ${inCart ? 'border-brand-600 ring-2 ring-brand-500/30' : 'border-slate-200'} 
                         shadow-sm overflow-hidden flex flex-col justify-between transition-all relative
                         ${outOfStock ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer hover:shadow-md'}">
@@ -1413,7 +1486,6 @@
 
         function updateCartUI() {
             const container = document.getElementById('cart-items-container');
-            const emptyState = document.getElementById('cart-empty-state');
             const { subtotal, total, totalItems } = getCartTotals();
 
             document.getElementById('cart-item-count').textContent = `${totalItems} item`;
@@ -1424,17 +1496,20 @@
             const btnCheckout = document.getElementById('btn-checkout');
 
             if (state.cart.length === 0) {
-                emptyState.classList.remove('hidden');
-                // Buang item lain kecuali emptyState
-                Array.from(container.children).forEach(child => {
-                    if (child.id !== 'cart-empty-state') child.remove();
-                });
+                container.innerHTML = `
+                    <div id="cart-empty-state" class="h-full flex flex-col items-center justify-center text-slate-400 text-center p-6">
+                        <div class="w-20 h-20 rounded-full bg-slate-100 flex items-center justify-center mb-3">
+                            <i class="fa-solid fa-basket-shopping text-4xl text-slate-300"></i>
+                        </div>
+                        <p class="font-bold text-slate-600 text-base">Tiada produk dalam troli</p>
+                        <p class="text-xs mt-1">Sentuh mana-mana kad produk di sebelah kiri untuk mula menjual.</p>
+                    </div>
+                `;
                 btnClear.disabled = true;
                 btnCheckout.disabled = true;
                 return;
             }
 
-            emptyState.classList.add('hidden');
             btnClear.disabled = false;
             btnCheckout.disabled = false;
 
@@ -1444,17 +1519,17 @@
                     <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between gap-2">
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-sm truncate">${escapeHtml(item.product.name)}</h4>
-                            <p class="text-xs text-slate-500 font-medium">${formatCurrency(item.product.price)} / ${item.product.unit}</p>
+                            <p class="text-xs text-slate-500 font-medium">${formatCurrency(item.product.price)} / ${escapeHtml(item.product.unit)}</p>
                         </div>
 
                         <!-- Kawalan Kuantiti Sentuh Besar -->
                         <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl">
-                            <button onclick="updateCartQty('${item.product.id}', -1)" 
+                            <button onclick="updateCartQty(${escapeJsAttr(item.product.id)}, -1)" 
                                 class="btn-touch w-9 h-9 rounded-lg bg-white text-slate-700 font-extrabold shadow-xs flex items-center justify-center hover:bg-rose-50 hover:text-rose-600">
                                 <i class="fa-solid fa-minus text-xs"></i>
                             </button>
                             <span class="w-7 text-center font-extrabold text-sm text-slate-800">${item.qty}</span>
-                            <button onclick="updateCartQty('${item.product.id}', 1)" 
+                            <button onclick="updateCartQty(${escapeJsAttr(item.product.id)}, 1)" 
                                 class="btn-touch w-9 h-9 rounded-lg bg-brand-600 text-white font-extrabold shadow-xs flex items-center justify-center hover:bg-brand-500">
                                 <i class="fa-solid fa-plus text-xs"></i>
                             </button>
@@ -1462,14 +1537,13 @@
 
                         <div class="text-right min-w-[72px]">
                             <p class="font-extrabold text-sm text-brand-700">${formatCurrency(lineTotal)}</p>
-                            <button onclick="removeFromCart('${item.product.id}')" class="text-[11px] text-rose-500 font-semibold hover:underline">Buang</button>
+                            <button onclick="removeFromCart(${escapeJsAttr(item.product.id)})" class="text-[11px] text-rose-500 font-semibold hover:underline">Buang</button>
                         </div>
                     </div>
                 `;
             }).join('');
 
-            // Kekalkan emptyState tersembunyi di dalam container
-            container.innerHTML = `<div id="cart-empty-state" class="hidden"></div>` + itemsHtml;
+            container.innerHTML = itemsHtml;
         }
 
         // ==================== SISTEM PEMBAYARAN & KEYPAD NOMBOR ====================
@@ -1478,7 +1552,7 @@
             const { total, totalItems } = getCartTotals();
             
             state.paymentMethod = 'Tunai';
-            state.cashInputString = ''; // Dalam sen (contoh: '1000' = RM 10.00)
+            state.cashInputString = '';
             state.isProcessingPayment = false;
 
             document.getElementById('checkout-total-display').textContent = formatCurrency(total);
@@ -1509,7 +1583,6 @@
             } else {
                 btnQr.className = 'btn-touch py-3.5 px-4 rounded-2xl border-2 border-pink-600 bg-pink-50 text-pink-800 font-extrabold flex items-center justify-center gap-2.5 text-base';
                 btnTunai.className = 'btn-touch py-3.5 px-4 rounded-2xl border-2 border-slate-200 bg-white text-slate-600 font-extrabold flex items-center justify-center gap-2.5 text-base';
-                // Untuk DuitNow QR, tetapkan jumlah diterima tepat secara automatik
                 const { total } = getCartTotals();
                 state.cashInputString = Math.round(total * 100).toString();
                 quickCash.classList.add('opacity-40', 'pointer-events-none');
@@ -1517,7 +1590,6 @@
             updateCheckoutCalculations();
         }
 
-        // Input Keypad (Mod ATM / POS: menaip dalam sen)
         function keypadPress(digit) {
             if (state.paymentMethod !== 'Tunai') return;
             if (state.cashInputString.length >= 8) return;
@@ -1575,7 +1647,6 @@
         }
 
         async function processPayment() {
-            // Elak klik berganda (Double submission protection)
             if (state.isProcessingPayment || state.cart.length === 0) return;
             state.isProcessingPayment = true;
 
@@ -1588,7 +1659,6 @@
                 const receivedRM = parseInt(state.cashInputString || '0', 10) / 100;
                 const changeRM = Math.max(0, receivedRM - total);
 
-                // 1. Jana Nombor Transaksi Unik
                 const now = new Date();
                 const receiptNo = `INV-${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}-${Math.floor(1000 + Math.random() * 9000)}`;
 
@@ -1610,22 +1680,23 @@
                     paymentMethod: state.paymentMethod
                 };
 
-                // 2. Tolak Stok Secara Automatik dalam IndexedDB
+                // 1. Tolak Stok Secara Automatik dalam IndexedDB
+                const soldProducts = [];
                 for (const cartItem of state.cart) {
                     const prodInDb = state.products.find(p => p.id === cartItem.product.id);
                     if (prodInDb) {
                         prodInDb.stock = Math.max(0, prodInDb.stock - cartItem.qty);
                         await dbPut('products', prodInDb);
+                        soldProducts.push(prodInDb);
                     }
                 }
 
-                // 3. Simpan Rekod Transaksi ke IndexedDB
+                // 2. Simpan Rekod Transaksi ke IndexedDB
                 await dbPut('transactions', transactionRecord);
                 state.transactions.unshift(transactionRecord);
 
-                // 3b. Hantar ke Google Sheets secara automatik di latar belakang jika diaktifkan
-                if (state.settings.gsUrl && state.settings.gsAutoSync) {
-                    const soldProducts = state.cart.map(c => state.products.find(p => p.id === c.product.id)).filter(Boolean);
+                // 3. Auto-Push transaksi & kemaskini stok ke Google Sheets secara automatik di latar belakang
+                if (state.settings.gsAutoSync) {
                     pushTransactionToGoogleSheet(transactionRecord, soldProducts);
                 }
 
@@ -1673,9 +1744,9 @@
                 </div>
 
                 <div class="text-[11px] space-y-0.5 border-b border-dashed border-slate-400 pb-2">
-                    <div class="flex justify-between"><span>No. Resit:</span><span class="font-bold">${tx.id}</span></div>
+                    <div class="flex justify-between"><span>No. Resit:</span><span class="font-bold">${escapeHtml(tx.id)}</span></div>
                     <div class="flex justify-between"><span>Tarikh:</span><span>${dateStr} ${timeStr}</span></div>
-                    <div class="flex justify-between"><span>Bayaran:</span><span class="font-bold">${tx.paymentMethod}</span></div>
+                    <div class="flex justify-between"><span>Bayaran:</span><span class="font-bold">${escapeHtml(tx.paymentMethod)}</span></div>
                 </div>
 
                 <div class="space-y-1">
@@ -1688,7 +1759,7 @@
                         <span>${formatCurrency(tx.total)}</span>
                     </div>
                     <div class="flex justify-between">
-                        <span>DITERIMA (${tx.paymentMethod})</span>
+                        <span>DITERIMA (${escapeHtml(tx.paymentMethod)})</span>
                         <span>${formatCurrency(tx.amountReceived)}</span>
                     </div>
                     <div class="flex justify-between font-bold">
@@ -1714,10 +1785,13 @@
         function populateCategorySelects() {
             const modalSelect = document.getElementById('prod-category');
             const filterSelect = document.getElementById('mgmt-filter-category');
+            if (!modalSelect || !filterSelect) return;
 
+            const currentFilter = filterSelect.value || 'ALL';
             modalSelect.innerHTML = state.categories.map(c => `<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)}</option>`).join('');
             filterSelect.innerHTML = `<option value="ALL">Semua Kategori</option>` + 
                 state.categories.map(c => `<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)}</option>`).join('');
+            filterSelect.value = currentFilter;
         }
 
         function openProductModal(productId = null) {
@@ -1765,7 +1839,6 @@
             document.getElementById('modal-product').classList.add('hidden');
         }
 
-        // Pemampatan Gambar Automatik supaya ringan dan laju di Tablet Android IndexedDB
         function handleProductImageUpload(event) {
             const file = event.target.files[0];
             if (!file) return;
@@ -1833,6 +1906,11 @@
             closeProductModal();
             renderPosProducts();
             renderProductManagementTable();
+
+            // Auto-Push: Hantar senarai produk terkini ke Google Sheets secara automatik di latar belakang
+            if (state.settings.gsAutoSync) {
+                syncAllToGoogleSheet(true);
+            }
         }
 
         function deleteProductConfirm(productId) {
@@ -1850,6 +1928,11 @@
                     renderPosProducts();
                     renderProductManagementTable();
                     showToast('Produk telah dipadam.', 'info');
+
+                    // Auto-Push: Hantar senarai produk terkini ke Google Sheets di latar belakang
+                    if (state.settings.gsAutoSync) {
+                        syncAllToGoogleSheet(true);
+                    }
                 }
             );
         }
@@ -1873,21 +1956,21 @@
             tbody.innerHTML = filtered.map(p => `
                 <tr class="hover:bg-slate-50">
                     <td class="py-3 px-4 flex items-center gap-3">
-                        <img src="${p.image}" class="w-12 h-12 rounded-xl object-cover border border-slate-200 shrink-0">
+                        <img src="${p.image || createProductPlaceholderSVG(p.name, '#059669', '📦')}" class="w-12 h-12 rounded-xl object-cover border border-slate-200 shrink-0">
                         <div>
                             <p class="font-bold text-slate-800">${escapeHtml(p.name)}</p>
-                            <p class="text-xs text-slate-400">Unit: ${p.unit}</p>
+                            <p class="text-xs text-slate-400">Unit: ${escapeHtml(p.unit)}</p>
                         </div>
                     </td>
                     <td class="py-3 px-4"><span class="bg-brand-50 text-brand-800 text-xs font-bold px-2.5 py-1 rounded-lg">${escapeHtml(p.category)}</span></td>
                     <td class="py-3 px-4 font-mono text-xs text-slate-500">${escapeHtml(p.sku || '-')}</td>
                     <td class="py-3 px-4 font-extrabold text-brand-700">${formatCurrency(p.price)}</td>
-                    <td class="py-3 px-4 font-bold ${p.stock <= 5 ? 'text-rose-600' : 'text-slate-700'}">${p.stock} ${p.unit}</td>
+                    <td class="py-3 px-4 font-bold ${p.stock <= 5 ? 'text-rose-600' : 'text-slate-700'}">${p.stock} ${escapeHtml(p.unit)}</td>
                     <td class="py-3 px-4 text-right space-x-1">
-                        <button onclick="openProductModal('${p.id}')" class="btn-touch px-3 py-2 bg-blue-50 text-blue-700 hover:bg-blue-100 rounded-xl font-bold text-xs">
+                        <button onclick="openProductModal(${escapeJsAttr(p.id)})" class="btn-touch px-3 py-2 bg-blue-50 text-blue-700 hover:bg-blue-100 rounded-xl font-bold text-xs">
                             <i class="fa-solid fa-pen"></i> Edit
                         </button>
-                        <button onclick="deleteProductConfirm('${p.id}')" class="btn-touch px-3 py-2 bg-rose-50 text-rose-600 hover:bg-rose-100 rounded-xl font-bold text-xs">
+                        <button onclick="deleteProductConfirm(${escapeJsAttr(p.id)})" class="btn-touch px-3 py-2 bg-rose-50 text-rose-600 hover:bg-rose-100 rounded-xl font-bold text-xs">
                             <i class="fa-solid fa-trash"></i>
                         </button>
                     </td>
@@ -1910,7 +1993,7 @@
             container.innerHTML = state.categories.map(c => `
                 <div class="flex items-center justify-between px-4 py-3 bg-white">
                     <span class="font-bold text-sm text-slate-700">${escapeHtml(c.name)}</span>
-                    <button onclick="deleteCategory('${c.id}')" class="text-rose-500 hover:text-rose-700 p-1.5 text-xs font-bold">
+                    <button onclick="deleteCategory(${escapeJsAttr(c.id)})" class="text-rose-500 hover:text-rose-700 p-1.5 text-xs font-bold">
                         <i class="fa-solid fa-trash"></i>
                     </button>
                 </div>
@@ -1937,6 +2020,11 @@
             renderCategoryBar();
             populateCategorySelects();
             showToast(`Kategori "${name}" ditambah!`, 'success');
+
+            // Auto-Push: Hantar kategori terkini ke Google Sheets di latar belakang
+            if (state.settings.gsAutoSync) {
+                syncAllToGoogleSheet(true);
+            }
         }
 
         async function deleteCategory(catId) {
@@ -1950,6 +2038,11 @@
             renderCategoryBar();
             populateCategorySelects();
             showToast('Kategori dipadam.', 'info');
+
+            // Auto-Push: Hantar kategori terkini ke Google Sheets di latar belakang
+            if (state.settings.gsAutoSync) {
+                syncAllToGoogleSheet(true);
+            }
         }
 
         // ==================== PENGURUSAN STOK & INVENTORI ====================
@@ -1987,9 +2080,9 @@
                         <td class="py-3.5 px-4 font-bold text-slate-800">${escapeHtml(p.name)}</td>
                         <td class="py-3.5 px-4 text-slate-600 text-xs font-semibold">${escapeHtml(p.category)}</td>
                         <td class="py-3.5 px-4">${badge}</td>
-                        <td class="py-3.5 px-4 font-extrabold text-base ${p.stock <= 5 ? 'text-rose-600' : 'text-slate-800'}">${p.stock} ${p.unit}</td>
+                        <td class="py-3.5 px-4 font-extrabold text-base ${p.stock <= 5 ? 'text-rose-600' : 'text-slate-800'}">${p.stock} ${escapeHtml(p.unit)}</td>
                         <td class="py-3.5 px-4 text-right">
-                            <button onclick="openStockModal('${p.id}')" class="btn-touch bg-brand-700 hover:bg-brand-600 text-white px-4 py-2 rounded-xl font-bold text-xs shadow-xs">
+                            <button onclick="openStockModal(${escapeJsAttr(p.id)})" class="btn-touch bg-brand-700 hover:bg-brand-600 text-white px-4 py-2 rounded-xl font-bold text-xs shadow-xs">
                                 <i class="fa-solid fa-sliders"></i> Laraskan Stok
                             </button>
                         </td>
@@ -2042,6 +2135,11 @@
             renderInventoryTable();
             renderPosProducts();
             showToast(`Stok ${prod.name} dikemaskini kepada ${prod.stock} ${prod.unit}.`, 'success');
+
+            // Auto-Push: Hantar kemaskini stok ke Google Sheets secara automatik di latar belakang
+            if (state.settings.gsAutoSync) {
+                syncAllToGoogleSheet(true);
+            }
         }
 
         // ==================== DASHBOARD & LAPORAN JUALAN ====================
@@ -2061,7 +2159,6 @@
             document.getElementById('dash-total-products').textContent = state.products.length;
             document.getElementById('dash-low-stock').textContent = lowStockProducts.length;
 
-            // Senarai Stok Rendah
             const lowStockContainer = document.getElementById('dash-low-stock-list');
             if (lowStockProducts.length === 0) {
                 lowStockContainer.innerHTML = `<p class="text-sm text-emerald-600 font-semibold col-span-full">Semua stok produk berada pada paras selamat.</p>`;
@@ -2076,7 +2173,6 @@
                 `).join('');
             }
 
-            // Kira Produk Paling Laris
             const productSalesMap = {};
             state.transactions.forEach(tx => {
                 tx.items.forEach(item => {
@@ -2108,7 +2204,6 @@
                 `).join('');
             }
 
-            // Graf Jualan 7 Hari Terakhir
             const labels = [];
             const dataPoints = [];
             for (let i = 6; i >= 0; i--) {
@@ -2173,7 +2268,6 @@
             document.getElementById('rep-monthly').textContent = formatCurrency(monthlyTotal);
             document.getElementById('rep-count').textContent = state.transactions.length;
 
-            // Carta Kategori
             const catCtx = document.getElementById('categorySalesChart').getContext('2d');
             if (catChartInstance) catChartInstance.destroy();
             catChartInstance = new Chart(catCtx, {
@@ -2190,7 +2284,6 @@
                 options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
             });
 
-            // Carta Kaedah Bayaran
             const payCtx = document.getElementById('paymentMethodChart').getContext('2d');
             if (payChartInstance) payChartInstance.destroy();
             payChartInstance = new Chart(payCtx, {
@@ -2237,17 +2330,17 @@
 
                 return `
                     <tr class="hover:bg-slate-50">
-                        <td class="py-3 px-4 font-mono font-bold text-xs text-brand-800">${tx.id}</td>
+                        <td class="py-3 px-4 font-mono font-bold text-xs text-brand-800">${escapeHtml(tx.id)}</td>
                         <td class="py-3 px-4 text-xs text-slate-600">${formattedTime}</td>
                         <td class="py-3 px-4 text-xs text-slate-700 max-w-xs truncate">${escapeHtml(itemsSummary)}</td>
                         <td class="py-3 px-4">
                             <span class="text-xs font-bold px-2.5 py-1 rounded-full ${tx.paymentMethod === 'Tunai' ? 'bg-emerald-100 text-emerald-800' : 'bg-pink-100 text-pink-800'}">
-                                ${tx.paymentMethod}
+                                ${escapeHtml(tx.paymentMethod)}
                             </span>
                         </td>
                         <td class="py-3 px-4 font-extrabold text-slate-800">${formatCurrency(tx.total)}</td>
                         <td class="py-3 px-4 text-right">
-                            <button onclick='reprintReceipt("${tx.id}")' class="btn-touch px-3 py-1.5 bg-slate-100 hover:bg-brand-100 text-brand-800 rounded-lg font-bold text-xs">
+                            <button onclick="reprintReceipt(${escapeJsAttr(tx.id)})" class="btn-touch px-3 py-1.5 bg-slate-100 hover:bg-brand-100 text-brand-800 rounded-lg font-bold text-xs">
                                 <i class="fa-solid fa-receipt"></i> Lihat
                             </button>
                         </td>
@@ -2299,6 +2392,8 @@
             state.settings.currency = document.getElementById('set-store-currency').value.trim() || 'RM';
             state.settings.address = document.getElementById('set-store-address').value.trim();
             state.settings.footer = document.getElementById('set-receipt-footer').value.trim();
+            state.settings.gsUrl = state.settings.gsUrl || DEFAULT_GS_URL;
+            state.settings.gsAutoSync = true;
 
             await dbPut('settings', state.settings);
             applyStoreSettingsToUI();
@@ -2307,14 +2402,21 @@
             showToast('Tetapan kedai berjaya disimpan!', 'success');
         }
 
-        // ==================== INTEGRASI GOOGLE SHEETS & APPS SCRIPT ====================
+        // ==================== INTEGRASI AUTO-SYNC DUA HALA GOOGLE SHEETS ====================
+        function getGoogleSheetUrl() {
+            return state.settings.gsUrl || DEFAULT_GS_URL;
+        }
+
+        // Auto-Push Transaksi Jualan + Kemaskini Stok Produk Terjual
         async function pushTransactionToGoogleSheet(tx, updatedProducts) {
-            const targetUrl = state.settings.gsUrl || GOOGLE_SHEET_WEBHOOK_URL;
+            const targetUrl = getGoogleSheetUrl();
             if (!targetUrl) return;
+
+            setSyncBadgeState('syncing', 'Menghantar Jualan...');
             try {
                 // Buang data gambar base64 supaya payload ringan dan pantas ke Google Sheet
                 const cleanProducts = updatedProducts.map(({ image, ...rest }) => rest);
-                await fetch(targetUrl, {
+                const res = await fetch(targetUrl, {
                     method: 'POST',
                     body: JSON.stringify({
                         action: 'recordTransaction',
@@ -2322,22 +2424,27 @@
                         updatedProducts: cleanProducts
                     })
                 });
+                if (!res.ok) throw new Error('Ralat rangkaian');
+                setSyncBadgeState('online', 'Auto-Sync Aktif');
             } catch (err) {
-                console.warn('Sync latar belakang ke Google Sheet tertangguh (mod luar talian):', err);
+                console.warn('Sync transaksi latar belakang ke Google Sheet tertangguh (mod luar talian):', err);
+                setSyncBadgeState('offline', 'Mod Luar Talian');
             }
         }
 
-        async function syncAllToGoogleSheet() {
-            const url = state.settings.gsUrl || GOOGLE_SHEET_WEBHOOK_URL;
-            if (!url) {
-                showToast('Sila masukkan URL Web App Google Apps Script terlebih dahulu.', 'warning');
-                return;
+        // Auto-Push Katalog (Produk, Stok & Kategori) ke Google Sheets
+        async function syncAllToGoogleSheet(isSilent = true) {
+            const targetUrl = getGoogleSheetUrl();
+            if (!targetUrl) return;
+
+            setSyncBadgeState('syncing', 'Menghantar Data...');
+            if (!isSilent) {
+                showToast('Menghantar semua produk & kategori ke Google Sheet...', 'info');
             }
 
-            showToast('Menghantar semua produk & kategori ke Google Sheet...', 'info');
             try {
                 const cleanProducts = state.products.map(({ image, ...rest }) => rest);
-                const res = await fetch(url, {
+                const res = await fetch(targetUrl, {
                     method: 'POST',
                     body: JSON.stringify({
                         action: 'syncAll',
@@ -2346,55 +2453,122 @@
                     })
                 });
                 const data = await res.json();
-                if (data.status === 'success') {
-                    showToast('Semua produk & stok berjaya dihantar ke Google Sheet!', 'success');
+                if (data && data.status === 'success') {
+                    setSyncBadgeState('online', 'Auto-Sync Aktif');
+                    if (!isSilent) {
+                        showToast('Semua produk & stok berjaya dihantar ke Google Sheet!', 'success');
+                    }
                 } else {
-                    showToast('Ralat sync: ' + data.message, 'error');
+                    throw new Error((data && data.message) ? data.message : 'Respon tidak sah');
                 }
             } catch (err) {
-                showToast('Gagal menghantar data ke Google Sheet.', 'error');
+                console.warn('Auto-push katalog ke Google Sheet tertangguh:', err);
+                setSyncBadgeState('offline', 'Mod Luar Talian');
+                if (!isSilent) {
+                    showToast('Gagal menghantar data ke Google Sheet. Semak sambungan internet.', 'error');
+                }
             }
         }
 
-        async function pullFromGoogleSheet() {
-            const url = state.settings.gsUrl || GOOGLE_SHEET_WEBHOOK_URL;
-            if (!url) {
-                showToast('Sila masukkan URL Web App Google Apps Script terlebih dahulu.', 'warning');
-                return;
+        // Auto-Pull Produk, Stok & Kategori Terkini dari Google Sheets sambil Mengekalkan Gambar Tempatan
+        async function pullFromGoogleSheet(isSilent = true) {
+            const targetUrl = getGoogleSheetUrl();
+            if (!targetUrl || isPullingFromSheet) return;
+
+            isPullingFromSheet = true;
+            setSyncBadgeState('syncing', 'Menarik Data...');
+            if (!isSilent) {
+                showToast('Menarik data terkini dari Google Sheet...', 'info');
             }
 
-            showToast('Menarik data terkini dari Google Sheet...', 'info');
             try {
-                const res = await fetch(`${url}?action=pullAll`);
+                const separator = targetUrl.includes('?') ? '&' : '?';
+                const res = await fetch(`${targetUrl}${separator}action=pullAll&_t=${Date.now()}`);
                 const data = await res.json();
-                if (data.status !== 'success') throw new Error(data.message);
-
-                if (data.categories && data.categories.length > 0) {
-                    await dbClear('categories');
-                    for (const c of data.categories) await dbPut('categories', c);
+                if (!data || data.status !== 'success') {
+                    throw new Error((data && data.message) ? data.message : 'Gagal menarik data');
                 }
 
-                if (data.products && data.products.length > 0) {
-                    for (const remoteProd of data.products) {
-                        const localProd = state.products.find(p => p.id === remoteProd.id);
-                        const mergedProd = {
-                            ...remoteProd,
-                            image: (localProd && localProd.image) ? localProd.image : createProductPlaceholderSVG(remoteProd.name, '#059669', '📦')
-                        };
-                        await dbPut('products', mergedProd);
+                // 1. Kemaskini Kategori dalam IndexedDB jika wujud data dari Google Sheets
+                if (Array.isArray(data.categories) && data.categories.length > 0) {
+                    await dbClear('categories');
+                    for (const c of data.categories) {
+                        if (c && c.id && c.name) {
+                            await dbPut('categories', {
+                                id: String(c.id),
+                                name: String(c.name),
+                                icon: c.icon || 'fa-tag'
+                            });
+                        }
                     }
                 }
 
+                // 2. Kemaskini Produk & Stok dalam IndexedDB sambil mengekalkan gambar tempatan sedia ada
+                if (Array.isArray(data.products) && data.products.length > 0) {
+                    const localImageMap = new Map();
+                    state.products.forEach(p => {
+                        if (p && p.id && p.image) {
+                            localImageMap.set(String(p.id), p.image);
+                        }
+                    });
+
+                    await dbClear('products');
+                    for (const remoteProd of data.products) {
+                        if (!remoteProd || !remoteProd.id) continue;
+                        const prodId = String(remoteProd.id);
+                        const existingLocalImage = localImageMap.get(prodId);
+
+                        const mergedProd = {
+                            id: prodId,
+                            name: String(remoteProd.name || 'Produk'),
+                            category: String(remoteProd.category || 'Lain-lain'),
+                            sku: String(remoteProd.sku || ''),
+                            price: parseFloat(remoteProd.price) || 0,
+                            cost: parseFloat(remoteProd.cost) || 0,
+                            stock: Math.max(0, parseInt(remoteProd.stock, 10) || 0),
+                            unit: String(remoteProd.unit || 'pcs'),
+                            image: existingLocalImage || createProductPlaceholderSVG(remoteProd.name || 'Produk', '#059669', '📦')
+                        };
+                        await dbPut('products', mergedProd);
+                    }
+                    localStorage.setItem('74gs_initialized', 'true');
+                }
+
                 await loadInitialData();
-                renderCategoryBar();
-                renderPosProducts();
-                showToast('Data produk & stok berjaya dikemaskini dari Google Sheet!', 'success');
+
+                // Kemaskini rujukan produk dalam troli jika ada item sedang dipilih
+                if (state.cart.length > 0) {
+                    state.cart = state.cart
+                        .map(item => {
+                            const updatedProd = state.products.find(p => p.id === item.product.id);
+                            if (!updatedProd || updatedProd.stock <= 0) return null;
+                            return {
+                                product: updatedProd,
+                                qty: Math.min(item.qty, updatedProd.stock)
+                            };
+                        })
+                        .filter(Boolean);
+                    updateCartUI();
+                }
+
+                refreshActiveViews();
+                setSyncBadgeState('online', 'Auto-Sync Aktif');
+
+                if (!isSilent) {
+                    showToast('Data produk & stok berjaya dikemaskini dari Google Sheet!', 'success');
+                }
             } catch (err) {
-                showToast('Gagal menarik data dari Google Sheet.', 'error');
+                console.warn('Auto-pull dari Google Sheet tertangguh (mod luar talian):', err);
+                setSyncBadgeState('offline', 'Mod Luar Talian');
+                if (!isSilent) {
+                    showToast('Gagal menarik data dari Google Sheet. Semak sambungan internet.', 'error');
+                }
+            } finally {
+                isPullingFromSheet = false;
             }
         }
 
-        // Eksport CSV Laporan Jualan
+        // ==================== EKSPORT CSV, BACKUP .JSON & RESET ====================
         function exportSalesCSV() {
             if (state.transactions.length === 0) {
                 showToast('Tiada data jualan untuk dieksport.', 'warning');
@@ -2416,7 +2590,6 @@
             showToast('Fail CSV laporan jualan dimuat turun!', 'success');
         }
 
-        // Eksport Backup Penuh JSON
         function exportFullBackup() {
             const backupPayload = {
                 app: '74 GREEN STATION POS',
@@ -2436,7 +2609,6 @@
             showToast('Fail backup JSON berjaya dimuat turun!', 'success');
         }
 
-        // Import / Restore Backup JSON
         function importFullBackup(event) {
             const file = event.target.files[0];
             if (!file) return;
@@ -2457,14 +2629,24 @@
                     if (data.transactions) {
                         for (const t of data.transactions) await dbPut('transactions', t);
                     }
-                    if (data.settings) await dbPut('settings', data.settings);
+                    if (data.settings) {
+                        const restoredSettings = {
+                            ...data.settings,
+                            gsUrl: data.settings.gsUrl || DEFAULT_GS_URL,
+                            gsAutoSync: true
+                        };
+                        await dbPut('settings', restoredSettings);
+                    }
 
                     await loadInitialData();
                     applyStoreSettingsToUI();
-                    renderCategoryBar();
-                    renderPosProducts();
+                    refreshActiveViews();
                     updateCartUI();
                     showToast('Data backup berjaya dipulihkan sepenuhnya!', 'success');
+
+                    if (state.settings.gsAutoSync) {
+                        syncAllToGoogleSheet(true);
+                    }
                 } catch (err) {
                     showToast('Gagal memulihkan fail backup. Pastikan fail JSON adalah sah.', 'error');
                 }
@@ -2483,10 +2665,13 @@
                     localStorage.removeItem('74gs_initialized');
                     state.cart = [];
                     await loadInitialData();
-                    renderCategoryBar();
-                    renderPosProducts();
+                    refreshActiveViews();
                     updateCartUI();
                     showToast('Sistem telah ditetapkan semula ke data contoh.', 'info');
+
+                    if (state.settings.gsAutoSync) {
+                        syncAllToGoogleSheet(true);
+                    }
                 }
             );
         }
@@ -2498,13 +2683,18 @@
         }
 
         function escapeHtml(str) {
-            if (!str) return '';
+            if (str === null || str === undefined) return '';
             return String(str)
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
                 .replace(/"/g, '&quot;')
                 .replace(/'/g, '&#039;');
+        }
+
+        // Escape selamat untuk parameter string di dalam atribut onclick HTML
+        function escapeJsAttr(str) {
+            return escapeHtml(JSON.stringify(String(str ?? '')));
         }
 
         function showToast(message, type = 'success') {
